@@ -13,7 +13,7 @@ public final class WallSightKeys {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath("wallsight", "general"));
     private static final KeyMapping OPEN_SETTINGS = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.wallsight.open_settings", InputConstants.Type.KEYSYM, InputConstants.KEY_RIGHT_SHIFT, CATEGORY));
+            new KeyMapping("key.wallsight.open_settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, CATEGORY));
 
     private WallSightKeys() {}
 
