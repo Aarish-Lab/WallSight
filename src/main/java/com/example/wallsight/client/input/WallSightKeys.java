@@ -23,7 +23,7 @@ public final class WallSightKeys {
 
     private static void poll(Minecraft minecraft) {
         if (OPEN_SETTINGS.consumeClick()) {
-            minecraft.setScreen(new WallSightScreen());
+            minecraft.gui.setScreen(new WallSightScreen());
         }
     }
 }
