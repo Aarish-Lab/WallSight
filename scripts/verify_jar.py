@@ -27,10 +27,10 @@ check("${version}" not in str(meta.get("version")), "version placeholder was exp
 check(meta.get("environment") == "client", "environment is client (not loaded on dedicated servers)")
 
 depends = meta.get("depends", {})
-check(depends.get("minecraft") == "26.1.2", "targets Minecraft 26.1.2 exactly")
+check(depends.get("minecraft") == "26.3", "targets Minecraft 26.3 exactly")
 check(depends.get("java") == ">=25", "requires Java 25+")
 check(depends.get("fabricloader", "").startswith(">=0.20"), "requires Fabric Loader 0.20+")
-check("owo-lib" in depends and "fabric-api" in depends, "declares owo-lib and fabric-api dependencies")
+check("fabric-api" in depends and "owo-lib" not in depends, "uses Fabric API without an unsupported GUI-library dependency")
 
 classes = [n for n in names if n.endswith(".class")]
 check(len(classes) > 0, f"{len(classes)} classes in jar")

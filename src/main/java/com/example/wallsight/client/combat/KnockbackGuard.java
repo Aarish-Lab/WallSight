@@ -9,13 +9,14 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 /** Unchanged from 1.0.2: behaviour and numbers are identical. */
 public final class KnockbackGuard {
     private static final double PROJECTILE_RANGE_SQ = 64.0;
     private static final long EXCLUSION_WINDOW_TICKS = 10L;
     private static final List<EntityType<?>> EXCLUDED_PROJECTILES = List.of(
-            EntityType.WIND_CHARGE, EntityType.BREEZE_WIND_CHARGE, EntityType.FIREBALL, EntityType.SMALL_FIREBALL);
+            EntityTypes.WIND_CHARGE, EntityTypes.BREEZE_WIND_CHARGE, EntityTypes.FIREBALL, EntityTypes.SMALL_FIREBALL);
     private static long tickCount;
     private static long lastExcludedTick = -11L;
 
@@ -55,6 +56,7 @@ public final class KnockbackGuard {
                 Optional.empty(),
                 packet.explosionParticle(),
                 packet.explosionSound(),
-                packet.blockParticles());
+                packet.blockParticles(),
+                packet.playSound());
     }
 }
